@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+renders/
+refs/esri/
+refs/tiles/
+refs/cathedral/
+refs/overture_buildings.geojson
+refs/osm.xml
+public/tiles/
+demo-video/
+node_modules/
+.DS_Store

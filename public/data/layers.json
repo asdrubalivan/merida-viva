@@ -1,0 +1,52 @@
+{
+  "layers": [
+    {
+      "id": "hitos",
+      "label": "Hitos del Casco Central",
+      "color": "#c95b3c",
+      "defaultVisible": true,
+      "items": [
+        {
+          "id": "catedral",
+          "name": "Catedral Basílica Menor",
+          "lat": 8.59708,
+          "lon": -71.14383,
+          "anchorPx": [
+            1681.7,
+            2086.2
+          ]
+        },
+        {
+          "id": "plaza_bolivar",
+          "name": "Plaza Bolívar de Mérida",
+          "lat": 8.597,
+          "lon": -71.1444,
+          "anchorPx": [
+            1964.0,
+            2168.6
+          ]
+        },
+        {
+          "id": "rectorado",
+          "name": "Rectorado ULA",
+          "lat": 8.5975,
+          "lon": -71.1454,
+          "anchorPx": [
+            2256.3,
+            2479.5
+          ]
+        },
+        {
+          "id": "viaducto",
+          "name": "Viaducto Campo Elías",
+          "lat": 8.5978,
+          "lon": -71.1484,
+          "anchorPx": [
+            3513.6,
+            3100.6
+          ]
+        }
+      ]
+    }
+  ]
+}

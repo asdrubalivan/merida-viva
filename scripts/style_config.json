@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "camera": {
+    "azimuthDeg": 145.0,
+    "pitchDeg": 35.0,
+    "mpp": 0.20
+  },
+  "ai": {
+    "base_model": "stabilityai/stable-diffusion-xl-base-1.0",
+    "controlnet": "diffusers/controlnet-canny-sdxl-1.0",
+    "vae": "madebyollin/sdxl-vae-fp16-fix",
+    "cell_px": 1024,
+    "overlap_px": 204,
+    "steps": 28,
+    "guidance_scale": 6.5,
+    "strength": 0.52,
+    "controlnet_scale": 0.60,
+    "seed": 42,
+    "prompt": "hand-painted watercolor and fine ink architectural city map illustration of Merida Venezuela, Andean colonial architecture, terracotta clay tile roofs, cream plaster facades with crisp windows, clean paved streets and sidewalks, lush green trees, warm morning sunlight, vintage cartography style",
+    "negative_prompt": "photorealistic, 3d render, blurry, lowres, dark, night, text, watermark, striped roads, wood planks"
+  },
+  "hero_style": {
+    "style_prompt": "hand-painted watercolor and fine ink orthographic 35-degree elevated architectural illustration sprite, cream/sandstone masonry, terracotta clay tile roofs, warm morning sunlight, pure solid flat white (#FFFFFF) background, no sky, no ground, no cast shadows, no cars, no people, no text"
+  }
+}

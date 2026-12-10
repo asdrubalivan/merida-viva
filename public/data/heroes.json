@@ -1,0 +1,116 @@
+{
+  "heroes": [
+    {
+      "id": "catedral-merida",
+      "name": "Catedral Basílica Menor",
+      "category": "patrimonio",
+      "lat": 8.59708,
+      "lon": -71.14383,
+      "elevM": 1600.88,
+      "anchorPx": [
+        1681.7,
+        2086.2
+      ],
+      "sprite": "heroes/catedral_hero.png",
+      "sizePx": [
+        247,
+        250
+      ],
+      "offsetPx": [
+        0,
+        -18
+      ],
+      "radiusPx": 137,
+      "labelPlacement": "below",
+      "facingCamera": "frontal (fachada horizontal hacia la cámara)",
+      "pitchDeg": 35.0,
+      "photo": "heroes/catedral_ref.jpg",
+      "summary": "Basílica Menor de la Inmaculada Concepción, frente a la Plaza Bolívar. Iniciada en 1803 y reconstruida tras el terremoto de 1812 con influencia neoclásica inspirada en la Catedral de Toledo.",
+      "sourceCredit": "Wikimedia Commons (CC BY-SA 3.0)"
+    },
+    {
+      "id": "plaza-bolivar",
+      "name": "Plaza Bolívar de Mérida",
+      "category": "espacio público",
+      "lat": 8.597,
+      "lon": -71.1444,
+      "elevM": 1600.88,
+      "anchorPx": [
+        1964.0,
+        2168.6
+      ],
+      "sprite": "heroes/plaza_bolivar_hero.png",
+      "sizePx": [
+        280,
+        217
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "radiusPx": 152,
+      "labelPlacement": "below",
+      "facingCamera": "frontal (fachada horizontal hacia la cámara)",
+      "pitchDeg": 35.0,
+      "photo": null,
+      "summary": "Plaza mayor fundacional de Santiago de los Caballeros de Mérida, rodeada por la Catedral, el Palacio Arzobispal y la Gobernación, con su estatua ecuestre del Libertador.",
+      "sourceCredit": "Mérida Viva · Ilustración"
+    },
+    {
+      "id": "rectorado-ula",
+      "name": "Rectorado ULA",
+      "category": "patrimonio",
+      "lat": 8.5975,
+      "lon": -71.1454,
+      "elevM": 1600.88,
+      "anchorPx": [
+        2256.3,
+        2479.5
+      ],
+      "sprite": "heroes/rectorado_hero.png",
+      "sizePx": [
+        260,
+        144
+      ],
+      "offsetPx": [
+        0,
+        -12
+      ],
+      "radiusPx": 142,
+      "labelPlacement": "below",
+      "facingCamera": "frontal (fachada horizontal hacia la cámara)",
+      "pitchDeg": 35.0,
+      "photo": null,
+      "summary": "Sede histórica del Rectorado de la Universidad de Los Andes en la Av. 3 Independencia, emblema neoclásico universitario de Mérida.",
+      "sourceCredit": "Mérida Viva · Ilustración"
+    },
+    {
+      "id": "viaducto-campo-elias",
+      "name": "Viaducto Campo Elías",
+      "category": "infraestructura",
+      "lat": 8.5978,
+      "lon": -71.1484,
+      "elevM": 1600.88,
+      "anchorPx": [
+        3513.6,
+        3100.6
+      ],
+      "sprite": "heroes/viaducto_hero.png",
+      "sizePx": [
+        360,
+        305
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "radiusPx": 192,
+      "labelPlacement": "below",
+      "facingCamera": "frontal (fachada horizontal hacia la cámara)",
+      "pitchDeg": 35.0,
+      "photo": null,
+      "summary": "Viaducto sobre el río Albarregas que conecta la Meseta de Mérida (Calle 26) con la Otra Banda, pieza clave del paisaje urbano andino.",
+      "sourceCredit": "Mérida Viva · Ilustración"
+    }
+  ]
+}
