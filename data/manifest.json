@@ -1,0 +1,40 @@
+{
+  "version": "0.1.0",
+  "city": "merida",
+  "phase": "phase0-casco-central",
+  "canvas": {
+    "width": 15000,
+    "height": 15000,
+    "mpp": 0.4,
+    "tileSize": 512,
+    "maxZoom": 5,
+    "format": "webp"
+  },
+  "lattice": {
+    "cellPx": 1200,
+    "stepPx": 960,
+    "overlapPx": 240,
+    "cols": 16,
+    "rows": 16
+  },
+  "projection": {
+    "lat0": 8.5973,
+    "lon0": -71.1458,
+    "z0": 1600.88,
+    "mLat": 110574.0,
+    "mLon": 110069.14,
+    "pitchDeg": 35.0,
+    "azimuthDeg": 145.0,
+    "demGrid": "dem_grid.bin"
+  },
+  "pyramids": {
+    "day": {
+      "baseUrl": "tiles/day/{z}/{x}_{y}.webp",
+      "available": true
+    },
+    "night": {
+      "baseUrl": "tiles/night/{z}/{x}_{y}.webp",
+      "available": false
+    }
+  }
+}

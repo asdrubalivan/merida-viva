@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mérida Viva — Fase 0 (Casco Central)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <strong>Mérida Viva</strong>
+      <span id="area-badge" class="badge">Mérida · Mapa ilustrado</span>
+    </div>
+    <div id="hero-controls" class="controls">
+      <button id="btn-fit" type="button">Centrar</button>
+      <button id="btn-catedral" type="button">Catedral</button>
+    </div>
+  </header>
+
+  <div id="map"></div>
+
+  <aside id="hero-card" class="card hidden" aria-live="polite">
+    <button id="card-close" class="close" type="button" aria-label="Cerrar">×</button>
+    <img id="card-photo" alt="" />
+    <div class="card-body">
+      <p id="card-cat" class="eyebrow"></p>
+      <h2 id="card-title"></h2>
+      <p id="card-summary"></p>
+      <p id="card-credit" class="credit"></p>
+    </div>
+  </aside>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
