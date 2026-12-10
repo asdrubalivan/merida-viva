@@ -30,10 +30,10 @@ if PRESET == "city6km":
     GRID_ROWS = 16
     TILE_SIZE = 512
     MAX_ZOOM = 5
-    FETCH_MIN_LAT = 8.5620
-    FETCH_MAX_LAT = 8.6326
-    FETCH_MIN_LON = -71.1815
-    FETCH_MAX_LON = -71.1101
+    FETCH_MIN_LAT = 8.5450
+    FETCH_MAX_LAT = 8.6496
+    FETCH_MIN_LON = -71.1985
+    FETCH_MAX_LON = -71.0931
 else:
     MPP = 0.20  # metros por píxel (Fase 0: 1x1 km -> 5000x5000 px)
     CANVAS_PX = 5000

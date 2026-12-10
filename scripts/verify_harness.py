@@ -222,10 +222,52 @@ console.log(JSON.stringify({{
     return errors
 
 
+def check_seam_and_coverage() -> list[str]:
+    errors = []
+    z0_p = os.path.join(PUBLIC, "tiles", "day", "0", "0_0.webp")
+    if os.path.exists(z0_p):
+        arr = np.asarray(Image.open(z0_p).convert("RGB"), dtype=np.float32)
+        # Detectar franjas vacías uniformes (pergamino #f0f0f0 o gris plano sin textura)
+        # En z0 (512x512), un píxel vacío tiene varianza local casi nula y tono neutro claro/gris
+        gx = np.abs(arr[:, 1:] - arr[:, :-1]).mean(axis=2)
+        gy = np.abs(arr[1:, :] - arr[:-1, :]).mean(axis=2)
+        flat = np.zeros(arr.shape[:2], dtype=bool)
+        flat[:, 1:] |= gx < 0.8
+        flat[1:, :] |= gy < 0.8
+        neutral = np.abs(arr[..., 0] - arr[..., 1]) + np.abs(arr[..., 1] - arr[..., 2]) < 8.0
+        empty_pct = float((flat & neutral & (arr.mean(axis=2) > 175)).mean()) * 100.0
+        if empty_pct > 8.0:
+            errors.append(f"Cobertura insuficiente: {empty_pct:.1f}% del mapa es fondo vacío/gris sin terreno")
+        print(f"[harness] cobertura z0: {100.0 - empty_pct:.1f}% terreno activo")
+
+    styled_dir = os.path.join(RENDERS, "cells", "styled")
+    if os.path.isdir(styled_dir):
+        files = sorted(f for f in os.listdir(styled_dir) if f.endswith(".png"))
+        if len(files) >= 4:
+            # Medir salto de luminancia/color entre franjas adyacentes
+            from config import GRID_COLS, GRID_ROWS, OVERLAP_PX
+            worst_delta = 0.0
+            for r in range(GRID_ROWS):
+                for c in range(GRID_COLS):
+                    p = os.path.join(styled_dir, f"{c}_{r}.png")
+                    if not os.path.exists(p):
+                        continue
+                    cur = np.asarray(Image.open(p).convert("RGB"), dtype=np.float32)
+                    if c > 0 and os.path.exists(os.path.join(styled_dir, f"{c - 1}_{r}.png")):
+                        left = np.asarray(Image.open(os.path.join(styled_dir, f"{c - 1}_{r}.png")).convert("RGB"), dtype=np.float32)
+                        d = float(np.abs(cur[:, :24] - left[:, -OVERLAP_PX : -OVERLAP_PX + 24]).mean())
+                        worst_delta = max(worst_delta, d)
+            if worst_delta > 22.0:
+                errors.append(f"Costura visible entre celdas adyacentes (delta={worst_delta:.1f} > 22.0)")
+            print(f"[harness] continuidad de bordes: max delta={worst_delta:.1f}")
+    return errors
+
+
 def main():
     all_errors = []
     all_errors.extend(check_contracts_and_tiles())
     all_errors.extend(check_heroes_and_exclusions())
+    all_errors.extend(check_seam_and_coverage())
     all_errors.extend(check_browser_ui())
     if all_errors:
         print("\n[harness] FALLOS DETECTADOS:")

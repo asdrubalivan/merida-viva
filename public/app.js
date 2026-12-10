@@ -167,13 +167,33 @@ async function boot() {
   document.getElementById("btn-fit").addEventListener("click", () => {
     map.fitBounds(bounds);
   });
-  document.getElementById("btn-catedral").addEventListener("click", () => {
-    if (heroes[0]) {
-      const ll = map.unproject(heroes[0].anchorPx, maxZoom);
-      map.setView(ll, maxZoom);
-      openHero(heroes[0]);
-    }
-  });
+  const kmSide = Math.round((manifest.canvas.width * manifest.canvas.mpp) / 1000);
+  const badge = document.getElementById("area-badge");
+  if (badge) {
+    badge.textContent = kmSide > 1 ? `Ciudad ${kmSide}×${kmSide} km` : "Fase 0 · Casco Central 1×1 km";
+  }
+  const controls = document.getElementById("hero-controls");
+  const btnCat = document.getElementById("btn-catedral");
+  if (btnCat) {
+    btnCat.addEventListener("click", () => {
+      if (heroes[0]) {
+        map.setView(map.unproject(heroes[0].anchorPx, maxZoom), maxZoom);
+        openHero(heroes[0]);
+      }
+    });
+  }
+  if (controls) {
+    heroes.slice(1).forEach((hero) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = hero.name.replace(" de Mérida", "");
+      btn.addEventListener("click", () => {
+        map.setView(map.unproject(hero.anchorPx, maxZoom), maxZoom);
+        openHero(hero);
+      });
+      controls.appendChild(btn);
+    });
+  }
 }
 
 boot().catch((err) => console.error("Error iniciando Mérida Viva:", err));

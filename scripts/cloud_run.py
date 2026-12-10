@@ -78,14 +78,38 @@ def style_all_cells():
     gc.collect()
     torch.cuda.empty_cache()
 
-    def match_lab_color(src_pil, ref_pil):
+    def match_color_smart(src_pil, raw_pil, ref_pil):
+        raw = np.asarray(raw_pil).astype(np.int16)
+        veg_ratio = float(((raw[..., 1] > raw[..., 0] + 8) & (raw[..., 1] > raw[..., 2] + 8)).mean())
         src = cv2.cvtColor(np.asarray(src_pil), cv2.COLOR_RGB2LAB).astype(np.float32)
         ref = cv2.cvtColor(np.asarray(ref_pil), cv2.COLOR_RGB2LAB).astype(np.float32)
-        for ch in range(3):
+        # En bosques/montañas (>40% verde) solo empatar luminancia L para no teñir de rosado
+        channels = (0,) if veg_ratio > 0.40 else (0, 1, 2)
+        alpha = 0.60 if veg_ratio > 0.40 else 0.75
+        for ch in channels:
             sm, ss = src[..., ch].mean(), src[..., ch].std() + 1e-5
             rm, rs = ref[..., ch].mean(), ref[..., ch].std() + 1e-5
-            src[..., ch] = np.clip((src[..., ch] - sm) * (rs / ss) + rm, 0, 255)
+            matched = np.clip((src[..., ch] - sm) * (rs / ss) + rm, 0, 255)
+            src[..., ch] = alpha * matched + (1.0 - alpha) * src[..., ch]
         return Image.fromarray(cv2.cvtColor(src.astype(np.uint8), cv2.COLOR_LAB2RGB))
+
+    def blend_overlap(out_pil, left_im, top_im):
+        arr = np.asarray(out_pil, dtype=np.float32).copy()
+        fade = 48
+        ramp = 0.5 * (1.0 - np.cos(np.pi * np.arange(fade, dtype=np.float32) / fade))
+        if left_im is not None:
+            l_arr = np.asarray(left_im.crop((cell_px - overlap, 0, cell_px, cell_px)), dtype=np.float32)
+            keep = overlap - fade
+            arr[:, :keep] = l_arr[:, :keep]
+            w = ramp[None, :, None]
+            arr[:, keep:overlap] = (1.0 - w) * l_arr[:, keep:overlap] + w * arr[:, keep:overlap]
+        if top_im is not None:
+            t_arr = np.asarray(top_im.crop((0, cell_px - overlap, cell_px, cell_px)), dtype=np.float32)
+            keep = overlap - fade
+            arr[:keep, :] = t_arr[:keep, :]
+            w = ramp[:, None, None]
+            arr[keep:overlap, :] = (1.0 - w) * t_arr[keep:overlap, :] + w * arr[keep:overlap, :]
+        return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
 
     anchor_p = os.path.join(REFS, "style_anchor.png")
     ref_palette = Image.open(anchor_p).convert("RGB").resize((cell_px, cell_px), Image.LANCZOS) if os.path.exists(anchor_p) else None
@@ -132,7 +156,8 @@ def style_all_cells():
         if ref_palette is None:
             ref_palette = out
         else:
-            out = match_lab_color(out, ref_palette)
+            out = match_color_smart(out, color_im, ref_palette)
+        out = blend_overlap(out, left_im, top_im)
         out.resize((1200, 1200), Image.LANCZOS).save(out_p)
         print(f"[{idx}/{len(cells_order)}] Estilizada {col}_{row} ({time.time() - t0:.1f}s)", flush=True)
 
