@@ -139,9 +139,14 @@ def style_all_cells():
 
 def main():
     t_start = time.time()
+    backup_tar = "/content/drive/MyDrive/merida_viva_backup.tar.gz"
+    if os.path.exists(backup_tar) and not os.path.exists(os.path.join(RENDERS, "scene.json")):
+        print(f"[cloud] Restaurando backup desde Drive: {backup_tar}", flush=True)
+        run(["tar", "-xzf", backup_tar, "-C", ROOT])
     blender = ensure_blender()
     run([sys.executable, "scripts/fetch_data.py"])
-    run([sys.executable, "scripts/build_scene.py"])
+    if not os.path.exists(os.path.join(RENDERS, "scene.json")):
+        run([sys.executable, "scripts/build_scene.py"])
     xvfb = shutil.which("xvfb-run")
     b_cmd = ([xvfb, "-a"] if xvfb else []) + [blender, "--background", "--python", "scripts/render_blender.py", "--", "--all"]
     run(b_cmd)

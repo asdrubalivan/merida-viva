@@ -323,7 +323,27 @@ def setup_lighting_and_camera():
 
 def setup_compositor(d_min: float, d_max: float):
     scene = bpy.context.scene
-    scene.render.engine = "BLENDER_EEVEE"
+    use_cycles_gpu = False
+    if sys.platform.startswith("linux"):
+        try:
+            cprefs = bpy.context.preferences.addons["cycles"].preferences
+            cprefs.compute_device_type = "CUDA"
+            cprefs.get_devices()
+            cuda_devs = [d for d in cprefs.devices if d.type == "CUDA"]
+            if cuda_devs:
+                for d in cuda_devs:
+                    d.use = True
+                scene.render.engine = "CYCLES"
+                scene.cycles.device = "GPU"
+                scene.cycles.samples = 16
+                scene.cycles.use_adaptive_sampling = True
+                scene.cycles.use_denoising = True
+                use_cycles_gpu = True
+                print(f"[blender] Cycles CUDA GPU activado ({cuda_devs[0].name})", flush=True)
+        except Exception as e:
+            print(f"[blender] fallback EEVEE ({e})", flush=True)
+    if not use_cycles_gpu:
+        scene.render.engine = "BLENDER_EEVEE"
     scene.render.resolution_x = CELL_PX
     scene.render.resolution_y = CELL_PX
     scene.render.resolution_percentage = 100
@@ -427,13 +447,16 @@ def main():
 
     cells = parse_cells_arg()
     for col, row in cells:
+        tag = f"{col}_{row}"
+        if os.path.exists(os.path.join(CELLS_DIR, "color", f"{tag}.png")):
+            print(f"[blender] celda {tag} ya existe, saltando")
+            continue
         cx_px = col * STEP_PX + CELL_PX / 2.0
         cy_px = row * STEP_PX + CELL_PX / 2.0
         dx_m = (cx_px - CANVAS_PX / 2.0) * MPP
         dy_m = (CANVAS_PX / 2.0 - cy_px) * MPP
         cam.location = cam_right * dx_m + cam_up * dy_m - cam_fwd * dist
 
-        tag = f"{col}_{row}"
         out_color.file_output_items[0].name = tag
         out_depth.file_output_items[0].name = tag
         out_norm.file_output_items[0].name = tag
