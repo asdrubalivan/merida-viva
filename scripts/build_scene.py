@@ -20,7 +20,7 @@ from shapely.geometry import Point, Polygon
 from shapely.strtree import STRtree
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from config import DATA_OUT, LAT0, LON0, REFS, RENDERS, ROOT, to_en
+from config import CANVAS_PX, DATA_OUT, LAT0, LON0, MPP, REFS, RENDERS, ROOT, to_en
 
 Image.MAX_IMAGE_PIXELS = None
 
